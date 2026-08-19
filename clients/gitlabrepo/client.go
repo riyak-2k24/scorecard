@@ -248,6 +248,10 @@ func (client *Client) ListSuccessfulWorkflowRuns(filename string) ([]clients.Wor
 	return client.workflows.listSuccessfulWorkflowRuns(filename)
 }
 
+func (client *Client) ListDefaultBranchWorkflowRuns(limit int) ([]clients.WorkflowRun, error) {
+	return nil, fmt.Errorf("listDefaultWorkflowRuns: %w", clients.ErrUnsupportedFeature)
+}
+
 func (client *Client) ListCheckRunsForRef(ref string) ([]clients.CheckRun, error) {
 	return client.checkruns.listCheckRunsForRef(ref)
 }

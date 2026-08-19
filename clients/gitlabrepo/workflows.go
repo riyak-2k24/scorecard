@@ -65,3 +65,7 @@ func workflowsRunsFrom(data []*gitlab.Job, filename string) []clients.WorkflowRu
 	}
 	return workflowRuns
 }
+
+func (handler *workflowsHandler) listDefaultWorkflowRuns(limit int) ([]clients.WorkflowRun, error) {
+	return []clients.WorkflowRun{}, nil
+}

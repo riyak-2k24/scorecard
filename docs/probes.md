@@ -411,6 +411,21 @@ For supported ecosystem, the probe returns OutcomeFalse per unpinned dependency.
 If the project has no supported dependencies, the probe returns OutcomeNotApplicable.
 
 
+## pipelineReliability
+
+**Lifecycle**: experimental
+
+**Description**: Checks that the project's CI pipeline is reliable on the default branch.
+
+**Motivation**: A reliable CI pipeline on the default branch signals a healthy project. Frequently failing runs on the default branch shows an unstable repository.
+
+**Implementation**: The probe checks the last 30 recent workflow runs on the repository's default branch. Runs which conclude as "skipped" or "neutral" are ignored, while cancelled runs are failures.
+
+**Outcomes**: The probe returns a single OutcomeTrue if the success ratio > 80% threshold on recent default branch runs and last 5 recent runs are not consecutive failures.
+The probe returns a single OutcomeFalse if threshold not met, or if the 5 most recent runs all failed.
+The probe returns a single OutcomeNotApplicable if there are no relevant completed default-branch runs (e.g. the platform does not support this feature, or the project has no such runs).
+
+
 ## releasesAreSigned
 
 **Lifecycle**: stable

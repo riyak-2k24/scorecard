@@ -294,6 +294,10 @@ func (client *Client) ListSuccessfulWorkflowRuns(filename string) ([]clients.Wor
 	return client.workflows.listSuccessfulWorkflowRuns(filename)
 }
 
+func (client *Client) ListDefaultBranchWorkflowRuns(limit int) ([]clients.WorkflowRun, error) {
+	return client.workflows.listDefaultBranchWorkflowRuns(limit)
+}
+
 // ListCheckRunsForRef implements RepoClient.ListCheckRunsForRef.
 func (client *Client) ListCheckRunsForRef(ref string) ([]clients.CheckRun, error) {
 	return client.checkruns.listCheckRunsForRef(ref)

@@ -62,7 +62,8 @@ type RevisionCIInfo struct {
 }
 
 type CITestData struct {
-	CIInfo []RevisionCIInfo
+	CIInfo            []RevisionCIInfo
+	DefaultBranchRuns []clients.WorkflowRun
 }
 
 // FuzzingData represents different fuzzing done.

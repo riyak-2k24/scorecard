@@ -232,6 +232,10 @@ func (c *client) ListSuccessfulWorkflowRuns(filename string) ([]clients.Workflow
 	return nil, fmt.Errorf("ListSuccessfulWorkflowRuns: %w", clients.ErrUnsupportedFeature)
 }
 
+func (c *client) ListDefaultBranchWorkflowRuns(limit int) ([]clients.WorkflowRun, error) {
+	return nil, fmt.Errorf("ListDefaultBranchWorkflowRuns: %w", clients.ErrUnsupportedFeature)
+}
+
 // ListCheckRunsForRef implements RepoClient.ListCheckRunsForRef.
 func (c *client) ListCheckRunsForRef(ref string) ([]clients.CheckRun, error) {
 	return nil, fmt.Errorf("ListCheckRunsForRef: %w", clients.ErrUnsupportedFeature)

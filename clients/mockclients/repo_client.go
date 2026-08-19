@@ -230,6 +230,21 @@ func (m *MockRepoClient) ListContributors() ([]clients.User, error) {
 	return ret0, ret1
 }
 
+// ListDefaultBranchWorkflowRuns mocks base method.
+func (m *MockRepoClient) ListDefaultBranchWorkflowRuns(limit int) ([]clients.WorkflowRun, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "ListDefaultBranchWorkflowRuns", limit)
+	ret0, _ := ret[0].([]clients.WorkflowRun)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ListDefaultBranchWorkflowRuns indicates an expected call of ListDefaultBranchWorkflowRuns.
+func (mr *MockRepoClientMockRecorder) ListDefaultBranchWorkflowRuns(limit any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListDefaultBranchWorkflowRuns", reflect.TypeOf((*MockRepoClient)(nil).ListDefaultBranchWorkflowRuns), limit)
+}
+
 // ListContributors indicates an expected call of ListContributors.
 func (mr *MockRepoClientMockRecorder) ListContributors() *gomock.Call {
 	mr.mock.ctrl.T.Helper()

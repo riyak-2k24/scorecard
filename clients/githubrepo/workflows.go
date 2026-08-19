@@ -18,6 +18,7 @@ import (
 	"context"
 	"fmt"
 	"strings"
+	"time"
 
 	"github.com/google/go-github/v82/github"
 
@@ -51,12 +52,42 @@ func (handler *workflowsHandler) listSuccessfulWorkflowRuns(filename string) ([]
 	return workflowsRunsFrom(workflowRuns), nil
 }
 
+func (handler *workflowsHandler) listDefaultBranchWorkflowRuns(limit int) ([]clients.WorkflowRun, error) {
+	branch := handler.repourl.defaultBranch
+	if branch == "" {
+		return nil, fmt.Errorf("%w: default branch name is empty", clients.ErrUnsupportedFeature)
+	}
+
+	workflowRuns, _, err := handler.client.Actions.ListRepositoryWorkflowRuns(
+		handler.ctx,
+		handler.repourl.owner,
+		handler.repourl.repo,
+		&github.ListWorkflowRunsOptions{
+			Branch: branch,
+			Status: "completed",
+			ListOptions: github.ListOptions{
+				PerPage: limit,
+			},
+		})
+	if err != nil {
+		return nil, sce.WithMessage(sce.ErrScorecardInternal, fmt.Sprintf("ListRepositoryWorkflowRuns: %v", err))
+	}
+	return workflowsRunsFrom(workflowRuns), nil
+}
+
 func workflowsRunsFrom(data *github.WorkflowRuns) []clients.WorkflowRun {
 	var workflowRuns []clients.WorkflowRun
 	for _, workflowRun := range data.WorkflowRuns {
+		var createdAt *time.Time
+		if workflowRun.CreatedAt != nil {
+			createdAt = &workflowRun.CreatedAt.Time
+		}
 		workflowRuns = append(workflowRuns, clients.WorkflowRun{
-			URL:     workflowRun.GetURL(),
-			HeadSHA: workflowRun.HeadSHA,
+			URL:        workflowRun.GetURL(),
+			HeadSHA:    workflowRun.HeadSHA,
+			Status:     workflowRun.Status,
+			Conclusion: workflowRun.Conclusion,
+			CreatedAt:  createdAt,
 		})
 	}
 	return workflowRuns

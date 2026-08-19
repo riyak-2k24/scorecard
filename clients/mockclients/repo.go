@@ -27,9 +27,8 @@ package mockrepo
 import (
 	reflect "reflect"
 
-	gomock "go.uber.org/mock/gomock"
-
 	clients "github.com/ossf/scorecard/v5/clients"
+	gomock "go.uber.org/mock/gomock"
 )
 
 // MockRepo is a mock of Repo interface.
@@ -142,20 +141,6 @@ func (mr *MockRepoMockRecorder) String() *gomock.Call {
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "String", reflect.TypeOf((*MockRepo)(nil).String))
 }
 
-// URI mocks base method.
-func (m *MockRepo) URI() string {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "URI")
-	ret0, _ := ret[0].(string)
-	return ret0
-}
-
-// URI indicates an expected call of URI.
-func (mr *MockRepoMockRecorder) URI() *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "URI", reflect.TypeOf((*MockRepo)(nil).URI))
-}
-
 // Type mocks base method.
 func (m *MockRepo) Type() clients.RepoType {
 	m.ctrl.T.Helper()
@@ -168,4 +153,18 @@ func (m *MockRepo) Type() clients.RepoType {
 func (mr *MockRepoMockRecorder) Type() *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Type", reflect.TypeOf((*MockRepo)(nil).Type))
+}
+
+// URI mocks base method.
+func (m *MockRepo) URI() string {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "URI")
+	ret0, _ := ret[0].(string)
+	return ret0
+}
+
+// URI indicates an expected call of URI.
+func (mr *MockRepoMockRecorder) URI() *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "URI", reflect.TypeOf((*MockRepo)(nil).URI))
 }

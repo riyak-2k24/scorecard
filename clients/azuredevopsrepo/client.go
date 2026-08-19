@@ -210,6 +210,10 @@ func (c *Client) ListSuccessfulWorkflowRuns(filename string) ([]clients.Workflow
 	return c.builds.listSuccessfulBuilds(filename)
 }
 
+func (c *Client) ListDefaultBranchWorkflowRuns(limit int) ([]clients.WorkflowRun, error) {
+	return nil, fmt.Errorf("ListDefaultBranchWorkflowRuns: %w", clients.ErrUnsupportedFeature)
+}
+
 func (c *Client) ListCheckRunsForRef(ref string) ([]clients.CheckRun, error) {
 	return c.policy.listCheckRunsForRef(ref)
 }

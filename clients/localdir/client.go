@@ -233,6 +233,10 @@ func (client *Client) ListStatuses(ref string) ([]clients.Status, error) {
 	return nil, fmt.Errorf("ListStatuses: %w", clients.ErrUnsupportedFeature)
 }
 
+func (client *Client) ListDefaultBranchWorkflowRuns(limit int) ([]clients.WorkflowRun, error) {
+	return nil, fmt.Errorf("ListDefaultWorkflowRuns: %w", clients.ErrUnsupportedFeature)
+}
+
 // ListWebhooks implements RepoClient.ListWebhooks.
 func (client *Client) ListWebhooks() ([]clients.Webhook, error) {
 	return nil, fmt.Errorf("ListWebhooks: %w", clients.ErrUnsupportedFeature)

@@ -142,7 +142,7 @@ Risk: `Low` (possible unknown vulnerabilities)
 This check tries to determine if the project runs tests before pull requests are
 merged. It is currently limited to repositories hosted on GitHub, and does not
 support other source hosting repositories (i.e., Forges). This check only 
-considers tests which run successfully.
+considers workflow runs which are completed. 
 
 Running tests helps developers catch mistakes early on, which can reduce the
 number of vulnerabilities that find their way into a project.
@@ -151,6 +151,8 @@ The check works by looking for a set of CI-system names in GitHub `CheckRuns`
 and `Statuses` among the recent commits (~30). A CI-system is considered
 well-known if its name contains any of the following: appveyor, buildkite,
 circleci, e2e, github-actions, jenkins, mergeable, test, travis-ci, woodpecker.
+Additionally, it also measures the success ratio of the workflow runs on the default branch, which needs to be more than 80%
+and the reliability of the said runs by ensuring that the last 5 runs are not consecutive failures.
 
 Note: A project that fulfills this criterion with other tools may still receive
 a low score on this test. There are many ways to implement CI testing, and it is
@@ -164,6 +166,7 @@ If a project's system was not detected and you think it should be, please
 **Remediation steps**
 - Check-in scripts that run all the tests in your repository.
 - Integrate those scripts with a CI/CD platform that runs it on every pull request (e.g. if hosted on GitHub, [GitHub Actions](https://docs.github.com/en/actions/learn-github-actions/introduction-to-github-actions), [Prow](https://github.com/kubernetes/test-infra/tree/master/prow), etc).
+- Fix or exclude flaky tests so that the default branch stays green.  
 
 ## CII-Best-Practices 
 

@@ -14,8 +14,13 @@
 
 package clients
 
+import "time"
+
 // WorkflowRun represents VCS WorkflowRun.
 type WorkflowRun struct {
-	HeadSHA *string `json:"head_sha"`
-	URL     string
+	HeadSHA    *string `json:"head_sha"`
+	URL        string
+	Status     *string    `json:"status"`               // For example: completed, in_progress, queued
+	Conclusion *string    `json:"conclusion"`           // For example: Success, Failure, timed_out
+	CreatedAt  *time.Time `json:"created_at,omitempty"` // To help order
 }

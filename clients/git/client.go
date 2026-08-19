@@ -358,6 +358,10 @@ func (c *Client) ListSuccessfulWorkflowRuns(filename string) ([]clients.Workflow
 	return nil, clients.ErrUnsupportedFeature
 }
 
+func (c *Client) ListDefaultBranchWorkflowRuns(limit int) ([]clients.WorkflowRun, error) {
+	return nil, clients.ErrUnsupportedFeature
+}
+
 func (c *Client) ListCheckRunsForRef(ref string) ([]clients.CheckRun, error) {
 	return nil, clients.ErrUnsupportedFeature
 }
